@@ -6,9 +6,9 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Rezi — Browse, Book, and Manage Rentals",
+  title: "Rezi | Book verified rentals across the Philippines",
   description:
-    "Browse available rentals, book instantly, and track availability in real time.",
+    "Condos, houses, and beach stays with live calendars. Book open dates instantly and see every fee before you pay.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

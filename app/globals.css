@@ -1,6 +1,157 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: #ffffff;
   color: #0f1115;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgb(14 122 95 / 0.18);
+  color: #0f1115;
+}
+
+:focus-visible {
+  outline: 2px solid #0e7a5f;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input,
+select {
+  caret-color: #0e7a5f;
+  accent-color: #0e7a5f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Motion ---------- */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  interpolate-size: allow-keywords;
+}
+
+/* Hero load sequence: one authored entrance */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+.settle {
+  animation: settle 900ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Listing cards re-entering after a filter change */
+@keyframes card-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(3px);
+  }
+}
+.card-in {
+  animation: card-in 520ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Save heart */
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.pop {
+  animation: pop 360ms var(--ease-out);
+}
+
+/* Typing caret in the hero "Where" field */
+@keyframes caret {
+  50% { opacity: 0; }
+}
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+/* Scroll reveals: only hidden once JS has confirmed the block is off-screen */
+[data-reveal="hidden"] .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-reveal] .reveal-item {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Timeline rules draw left to right, in order */
+.rule {
+  transform-origin: left;
+  transition: transform 800ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal="hidden"] .rule {
+  transform: scaleX(0);
+}
+
+/* FAQ answers slide open */
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 320ms var(--ease-out),
+    opacity 240ms ease,
+    content-visibility 320ms allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settle,
+  .card-in {
+    animation-name: fade;
+    animation-duration: 300ms;
+  }
+  .pop,
+  .caret {
+    animation: none;
+  }
+  [data-reveal="hidden"] .reveal-item {
+    transform: none;
+  }
+  [data-reveal="hidden"] .rule {
+    transform: none;
+    opacity: 0;
+  }
+  .rule {
+    transition: opacity 300ms ease;
+  }
+  details::details-content {
+    transition: opacity 200ms ease, content-visibility 200ms allow-discrete;
+  }
+  summary svg {
+    transition: none !important;
+  }
+}
+@keyframes fade {
+  from { opacity: 0.25; }
 }
